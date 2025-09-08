@@ -1,3 +1,4 @@
+import * as bcrypt from 'bcrypt';
 interface SeedProduct {
   description: string;
   images: string[];
@@ -14,13 +15,35 @@ interface SeedProduct {
 type ValidSizes = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'XXXL';
 type ValidTypes = 'shirts' | 'pants' | 'hoodies' | 'hats';
 
+interface SeedUser {
+  email: string;
+  fullName: string;
+  password: string;
+  roles: string[]
+}
+
 
 interface SeedData {
+  users: SeedUser[]
   products: SeedProduct[];
 }
 
 
 export const initialData: SeedData = {
+  users: [
+    {
+      email: "userSeed@gmail.com",
+      fullName: 'Usuario Seed',
+      password: bcrypt.hashSync('sde23D', 10),
+      roles: ['admin']
+    },
+    {
+      email: "userSeedOptional@gmail.com",
+      fullName: 'Usuario Seed Optional',
+      password: bcrypt.hashSync('sde23D', 10),
+      roles: ['user']
+    },
+  ],
   products: [
     {
       description: "Introducing the Tesla Chill Collection. The Men’s Chill Crew Neck Sweatshirt has a premium, heavyweight exterior and soft fleece interior for comfort in any season. The sweatshirt features a subtle thermoplastic polyurethane T logo on the chest and a Tesla wordmark below the back collar. Made from 60% cotton and 40% recycled polyester.",
